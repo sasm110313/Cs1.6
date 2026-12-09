@@ -57,8 +57,12 @@ def glass_door(r,x,y,base=1,scale=1.5):
         r.box(x+dx-1,x+dx+1,y-12,y-9,base+31,base+37,"steel")
 
 
+EXHIBIT_WIDTH = 516
+EXHIBIT_LENGTH = 1088
+
+
 def meeting(exhibit, station, chair):
-    r=Room(exhibit,station,516,420,203,"redcarpet","brick")
+    r=Room(exhibit,station,EXHIBIT_WIDTH,EXHIBIT_LENGTH,203,"redcarpet","brick")
     for x in (-172,0,172):
         glass_door(r,x,r.l-1)
         r.box(x-27,x+27,r.l-18,r.l-13,176,185,"white")
@@ -66,7 +70,7 @@ def meeting(exhibit, station, chair):
         r.box(x,x+3,-r.l,r.l,1,55,"stone")
         r.box(x,x+3,-r.l,r.l,55,58,"walnut")
         r.box(x,x+3,-r.l,r.l,176,191,"band")
-    for y in range(-98,166,35):
+    for y in range(-420,440,48):
         for side in (-1,1):
             chair(exhibit,r.x+side*222,r.y+y,-side,True)
     for x,y in [(-77,36),(-84,-10),(76,37),(84,-10),(66,81),(-66,80)]:
@@ -78,7 +82,7 @@ def meeting(exhibit, station, chair):
             a=(r.x+x,r.y+y)
             b=(a[0]+math.cos(angle)*29,a[1]+math.sin(angle)*29)
             exhibit.strip(a,b,5,174,176,"walnut")
-    r.ceiling_lamps([(-147,-80),(143,-72),(-128,115),(125,111)])
+    r.ceiling_lamps([(x,y) for x in (-147,143) for y in (-390,-180,35,245,449)])
     return r
 
 
@@ -97,14 +101,14 @@ def capsule(r,x,y,z,width,height,material):
 
 def tea_room(exhibit, station, chair):
     r=Room(exhibit,station,360,330,119,"stone","softmarble")
-    r.box(-151,151,108,114,17,45,"blackmosaic")
-    for x in (-105,51):
-        capsule(r,x,160,79,119,40,"amberlight")
-        capsule(r,x,157,79,111,33,"mirrorblue")
-        r.light(x,144,82,95,(255,177,106),.53)
-        for dx in (-28,23):
-            r.box(x+dx-2,x+dx+2,124,150,46,49,"steel")
-            r.box(x+dx-2,x+dx+2,123,128,42,49,"steel")
+    r.box(-147,38,156,162,63,105,"darksteel")
+    r.box(-141,32,154,156,68,100,"mirrorblue",fit=True)
+    r.box(-166,-126,55,104,0,81,"white")
+    r.box(-163,-130,52,55,8,78,"plaster")
+    r.box(-155,-132,50,53,53,56,"steel")
+    for x in (-92,54):
+        r.box(x-2,x+2,124,150,46,49,"steel")
+        r.box(x-2,x+2,123,128,42,49,"steel")
     r.box(-151,151,110,161,13,35,"walnut")
     r.box(-151,151,110,161,35,38,"softmarble")
     for x in (-105,51):
@@ -116,7 +120,10 @@ def tea_room(exhibit, station, chair):
     r.box(145,147,153,155,52,101,"white")
     r.box(124,169,153,155,75,77,"white")
     r.box(120,174,151,164,48,51,"stone")
-    r.table(111,19,52,79,"walnut",38)
+    r.table(111,19,58,87,"softmarble",38)
+    r.box(92,130,-11,28,38,39,"steel")
+    for x in range(128,168,8):
+        r.box(x,x+1.4,151,153,53,101,"white")
     r.disc(113,44,12,39,43,"steel")
     r.disc(113,44,9,43,59,"steel")
     r.disc(113,44,7,59,61,"black")
@@ -192,22 +199,31 @@ def kitchen(exhibit, station, chair):
 
 
 def library(exhibit, station, chair):
-    r=Room(exhibit,station,410,438,123,"wornfloor","plaster")
+    r=Room(exhibit,station,EXHIBIT_WIDTH,EXHIBIT_LENGTH,123,"cloth","plaster")
     for side in (-1,1):
-        x=side*178
-        for y in (-104,4,112):
+        x=side*229
+        for y in (-362,-238,-114,10,134,258,382):
             r.box(x-19,x+19,y-46,y+46,3,99,"walnut")
             front=x-side*23
             for z in (18,36,54,72):
                 r.box(min(front,x),max(front,x),y-44,y+44,z,z+16,"books",fit=True)
                 r.box(front-1.2,front+1.2,y-46,y+46,z-2,z,"walnut")
-    r.table(0,47,63,138,"walnut",34)
-    for x,y in [(-48,88),(48,88),(-48,4),(48,4)]:
-        chair(exhibit,r.x+x,r.y+y,1 if x<0 else -1,True)
-    for x,y in [(-15,82),(8,58),(-12,16)]:
-        r.box(x-7,x+7,y-10,y+10,34,36,"band")
-        r.box(x-6,x+6,y-9,y+8,36,37,"white")
-    r.ceiling_lamps([(0,-107),(0,75),(0,163)])
+    for y in (-305,-65,65,195,350):
+        for x in (-99,99):
+            r.table(x,y,55,68,"walnut",34)
+            chair(exhibit,r.x+x+38,r.y+y,-1,True)
+            r.box(x-11,x+7,y-11,y+9,34,36,"band")
+            r.disc(x+17,y+18,5,34,36,"darksteel")
+            r.disc(x+17,y+18,1.3,36,49,"darksteel",6)
+            r.disc(x+17,y+18,4,48,52,"amberlight")
+    r.box(159,164,-310,345,0,45,"plaster")
+    r.box(157,166,-310,345,45,48,"walnut")
+    for y in (-286,-75,136,331):
+        r.box(153,170,y-8,y+8,48,123,"darksteel")
+    for y in (-420,-240,-60,120,300,460):
+        for x in (-112,112):
+            r.box(x-32,x+32,y-4,y+4,111,115,"amberlight")
+            r.light(x,y,102,134,(255,199,147),.7)
     return r
 
 
