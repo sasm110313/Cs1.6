@@ -1,0 +1,14 @@
+entering chandelier.qc
+grabbing ./chandelier.smd
+grabbing ./idle.smd
+BMP gold.bmp [128 128] (100%)   17152 bytes
+BMP crystal.bmp [128 128] (100%)   17152 bytes
+---------------------
+writing chandelier.mdl:
+bones        388 bytes (1)
+sequences    296 bytes (1 frames) [0:01]
+vertices   28340 bytes (1848 vertices, 332 normals)
+mesh       69728 bytes (2680 tris, 2680 strips)
+models     98256 bytes
+textures   34468 bytes
+total     133408

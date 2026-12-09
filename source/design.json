@@ -1,0 +1,326 @@
+{
+  "map": "qom_arch_gallery_v4",
+  "hall": {
+    "width": 656,
+    "length": 1088,
+    "ceiling": 346,
+    "column_x": 154,
+    "column_rows": [
+      -412,
+      -192,
+      48,
+      290
+    ],
+    "lantern_y": 173
+  },
+  "chandelier": {
+    "radius": 72,
+    "height": 132,
+    "tip": 168,
+    "rings": 9
+  },
+  "stations": [
+    {
+      "id": "R01",
+      "label": "Prayer hall",
+      "position": [
+        0,
+        -485,
+        63
+      ],
+      "look_at": [
+        0,
+        315,
+        174
+      ],
+      "fov": 76,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R02",
+      "label": "Reverse view",
+      "position": [
+        0,
+        410,
+        63
+      ],
+      "look_at": [
+        0,
+        -365,
+        238
+      ],
+      "fov": 78,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R03",
+      "label": "Under the lantern",
+      "position": [
+        0,
+        173,
+        43
+      ],
+      "look_at": [
+        0,
+        173,
+        346
+      ],
+      "fov": 96,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R04",
+      "label": "Mihrab",
+      "position": [
+        0,
+        -158,
+        62
+      ],
+      "look_at": [
+        0,
+        400,
+        213
+      ],
+      "fov": 74,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R05",
+      "label": "Entrance exhibit",
+      "position": [
+        1800,
+        -222,
+        48
+      ],
+      "look_at": [
+        1800,
+        135,
+        138
+      ],
+      "fov": 58,
+      "aspect": [
+        721,
+        1280
+      ]
+    },
+    {
+      "id": "R06",
+      "label": "Red hall",
+      "offset": [
+        -1650,
+        1500
+      ],
+      "position": [
+        -1650,
+        1358,
+        58
+      ],
+      "look_at": [
+        -1650,
+        1595,
+        78
+      ],
+      "fov": 75,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R07",
+      "label": "Tea room",
+      "offset": [
+        0,
+        1500
+      ],
+      "position": [
+        0,
+        1404,
+        58
+      ],
+      "look_at": [
+        0,
+        1624,
+        68
+      ],
+      "fov": 75,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R08",
+      "label": "Stair exhibit",
+      "offset": [
+        1700,
+        1500
+      ],
+      "position": [
+        1819,
+        1372,
+        58
+      ],
+      "look_at": [
+        1700,
+        1473,
+        86
+      ],
+      "fov": 75,
+      "aspect": [
+        1280,
+        721
+      ],
+      "preview_position": [
+        1552,
+        1358,
+        149
+      ],
+      "preview_look_at": [
+        1687,
+        1498,
+        65
+      ]
+    },
+    {
+      "id": "R09",
+      "label": "Kitchen",
+      "offset": [
+        -1650,
+        -1500
+      ],
+      "position": [
+        -1684,
+        -1906,
+        58
+      ],
+      "look_at": [
+        -1650,
+        -1265,
+        73
+      ],
+      "fov": 75,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R10",
+      "label": "Library",
+      "offset": [
+        0,
+        -1500
+      ],
+      "position": [
+        0,
+        -1645,
+        58
+      ],
+      "look_at": [
+        0,
+        -1417,
+        68
+      ],
+      "fov": 75,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "R11",
+      "label": "Night facade",
+      "offset": [
+        1700,
+        -1500
+      ],
+      "position": [
+        1700,
+        -1630,
+        58
+      ],
+      "look_at": [
+        1700,
+        -1383,
+        84
+      ],
+      "fov": 75,
+      "aspect": [
+        1280,
+        721
+      ]
+    }
+  ],
+  "detail_views": [
+    {
+      "id": "D01",
+      "label": "Behind the divider",
+      "position": [
+        -271,
+        -397,
+        68
+      ],
+      "look_at": [
+        -235,
+        265,
+        87
+      ],
+      "fov": 79,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "D02",
+      "label": "Visitor scale and lobby",
+      "position": [
+        -1101,
+        -100,
+        62
+      ],
+      "look_at": [
+        -969,
+        -35,
+        68
+      ],
+      "fov": 65,
+      "aspect": [
+        1280,
+        721
+      ]
+    },
+    {
+      "id": "D03",
+      "label": "Visitor concourse",
+      "position": [
+        -2315,
+        -712,
+        59
+      ],
+      "look_at": [
+        -1810,
+        -718,
+        64
+      ],
+      "fov": 74,
+      "aspect": [
+        1280,
+        721
+      ]
+    }
+  ]
+}
