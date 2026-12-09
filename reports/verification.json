@@ -14,9 +14,9 @@
   "standing_routes_checked": 22,
   "bsp_version": 30,
   "sealed_world": true,
-  "lighting_bytes": 3258366,
-  "visibility_bytes": 13821,
-  "world_leaves": 7363,
+  "lighting_bytes": 3253680,
+  "visibility_bytes": 13654,
+  "world_leaves": 7352,
   "embedded_textures": [
     "amberlight",
     "asphalt",
@@ -86,7 +86,7 @@
   ],
   "studio_version": 10,
   "studio_vertices": 1848,
-  "clipnodes": 21498,
+  "clipnodes": 21343,
   "tested_standing_portal_destinations": [
     "R01",
     "R02",

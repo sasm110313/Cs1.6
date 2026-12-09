@@ -63,15 +63,35 @@ EXHIBIT_LENGTH = 1088
 
 def meeting(exhibit, station, chair):
     r=Room(exhibit,station,EXHIBIT_WIDTH,EXHIBIT_LENGTH,203,"redcarpet","brick")
-    for x in (-172,0,172):
-        glass_door(r,x,r.l-1)
-        r.box(x-27,x+27,r.l-18,r.l-13,176,185,"white")
+    # Long side faces the fictional visitor concourse through open glazed leaves.
+    door_y = -370
+    for y in (-163, 44, 251):
+        for depth,width,base,spring,tip,material in [
+                (0,132,2,114,172,"floral"), (3,113,3,111,160,"white"),
+                (6,98,8,105,149,"blueglass")]:
+            exhibit.arch(r.x+r.w-1-depth,r.y+y,width,base,spring,tip,2,
+                         material,orientation=3,fit=True)
+        for offset in (-24,0,24):
+            r.box(r.w-11,r.w-8,y+offset-1,y+offset+1,8,107,"white")
+        for z in (36,70,105):
+            r.box(r.w-11,r.w-8,y-48,y+48,z,z+2,"white")
     for x in (-r.w+1,r.w-4):
-        r.box(x,x+3,-r.l,r.l,1,55,"stone")
-        r.box(x,x+3,-r.l,r.l,55,58,"walnut")
+        spans = [(-r.l,r.l)] if x < 0 else [(-r.l,door_y-48),(door_y+48,r.l)]
+        for low, high in spans:
+            r.box(x,x+3,low,high,1,55,"stone")
+            r.box(x,x+3,low,high,55,58,"walnut")
         r.box(x,x+3,-r.l,r.l,176,191,"band")
+    r.box(r.w-4,r.w+9,door_y-50,door_y-46,0,112,"white")
+    r.box(r.w-4,r.w+9,door_y+46,door_y+50,0,112,"white")
+    r.box(r.w-4,r.w+9,door_y-49,door_y+49,108,113,"white")
+    for y in (door_y-46,door_y+44):
+        r.box(r.w-40,r.w-2,y,y+2,2,104,"white")
+        r.box(r.w-37,r.w-5,y-.4,y+2.4,28,98,"blueglass")
+        r.box(r.w-39,r.w-3,y-.8,y+2.8,61,64,"white")
     for y in range(-420,440,48):
         for side in (-1,1):
+            if side > 0 and abs(y-door_y)<78:
+                continue
             chair(exhibit,r.x+side*222,r.y+y,-side,True)
     for x,y in [(-77,36),(-84,-10),(76,37),(84,-10),(66,81),(-66,80)]:
         chair(exhibit,r.x+x,r.y+y,1 if x<0 else -1,True)

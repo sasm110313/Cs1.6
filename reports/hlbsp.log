@@ -32,19 +32,19 @@ max node size       [    1024 ] [    1024 ] (Min 64) (Max 65536)
 remove hull 2       [     off ] [     off ]
 
 
-SolidBSP [hull 0] 500...1000...1500...2000...2500...3000...3500...4000...4500...5000...5500...6000...6500...7000...7500...8000...8500...9000...9500...10000...10500...11000...11199 (2.20 seconds)
+SolidBSP [hull 0] 500...1000...1500...2000...2500...3000...3500...4000...4500...5000...5500...6000...6500...7000...7500...8000...8500...9000...9500...10000...10500...11000...11186 (1.38 seconds)
 BSP generation successful, writing portal file 'qom_arch_gallery_v4.prt'
-SolidBSP [hull 1] 500...1000...1500...2000...2500...3000...3500...4000...4500...5000...5382 (1.19 seconds)
-SolidBSP [hull 2] 500...1000...1500...2000...2500...3000...3500...4000...4500...4616 (1.03 seconds)
+SolidBSP [hull 1] 500...1000...1500...2000...2500...3000...3500...4000...4500...5000...5383 (0.74 seconds)
+SolidBSP [hull 2] 500...1000...1500...2000...2500...3000...3500...4000...4500...4617 (0.69 seconds)
 SolidBSP [hull 3] Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1765,27,208)-(1835,63,218) in hull 3 of model 0 (entity: classname "worldspawn", origin "", targetname "")
-500...1000...1500...2000...2500...3000...3500...4000...4500...5000...5500...6000...6245 (1.57 seconds)
-Reduced 24670 clipnodes to 21475
-Reduced 2917 texinfos to 2720
+500...1000...1500...2000...2500...3000...3500...4000...4500...5000...5500...6000...6250 (1.01 seconds)
+Reduced 24413 clipnodes to 21320
+Reduced 2918 texinfos to 2705
 Reduced 65 texdatas to 65 (1358644 bytes to 1358644)
-Reduced 49602 planes to 13986
+Reduced 49474 planes to 13950
 FixBrinks:
-Increased 21475 clipnodes to 21498.
-16.89 seconds elapsed
+Increased 21320 clipnodes to 21343.
+10.87 seconds elapsed
 
 -----   END   hlbsp -----
 

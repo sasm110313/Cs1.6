@@ -9,7 +9,7 @@ DOORS = {
     (-1632, -19): ("south", -2115, 96),
     (0, 0): ("south", 238, 96),
     (1800, -57): ("south", 1800, 96),
-    (-1650, 1500): ("south", -1650, 96),
+    (-1650, 1500): ("east", 1130, 96),
     (0, 1500): ("south", 0, 96),
     (1700, 1500): ("south", 1828, 88),
     (-1650, -1500): ("north", -1480, 96),
@@ -21,8 +21,14 @@ DOORS = {
 def room_shell(exhibit, x, X, y, Y, top, floor, wall, ceiling):
     door = DOORS.get(((x + X) / 2, (y + Y) / 2))
     t = WALL_THICKNESS
-    for a,b in ((x-t,x),(X,X+t)):
-        exhibit.box(a,b,y-t,Y+t,0,top,wall,group="shell")
+    for side,a,b in (("west",x-t,x),("east",X,X+t)):
+        if door and side == door[0]:
+            low, high = door[1] - door[2]/2, door[1] + door[2]/2
+            exhibit.box(a,b,y-t,low,0,top,wall,group="shell")
+            exhibit.box(a,b,high,Y+t,0,top,wall,group="shell")
+            exhibit.box(a,b,low,high,PASSAGE_HEIGHT,top,wall,group="shell")
+        else:
+            exhibit.box(a,b,y-t,Y+t,0,top,wall,group="shell")
     for side,c,d in (("south",y-t,y),("north",Y,Y+t)):
         if door and side == door[0]:
             hole_min, hole_max = door[1] - door[2]/2, door[1] + door[2]/2
@@ -40,13 +46,13 @@ def connect(exhibit):
     floorplan = [
         (-2582,2112,-770,-666), (-2582,-2478,-770,860), (-2582,1872,756,860),
         (-2163,-2067,-770,-192), (190,286,-770,-544), (1752,1848,-770,-270),
-        (-1698,-1602,756,956), (-48,48,756,1335), (1784,1872,756,1315),
+        (-1336,-1240,756,1178), (-1392,-1240,1082,1178), (-48,48,756,1335), (1784,1872,756,1315),
         (-1528,-1432,-956,-666), (-48,48,-956,-666),
         (2008,2112,-1840,-666), (1652,2112,-1840,-1736), (1652,1748,-1840,-1703),
     ]
     ends = [
         (-192,-2163,-2067),(-544,190,286),(-270,1752,1848),
-        (956,-1698,-1602),(1335,-48,48),(1315,1784,1872),
+        (1335,-48,48),(1315,1784,1872),
         (-956,-1528,-1432),(-956,-48,48),(-1703,1652,1748),
     ]
     xs=sorted({x for a,b,_,_ in floorplan for x in (a,b)})
@@ -65,7 +71,7 @@ def connect(exhibit):
         exhibit.box(a,b,c,d,-24,0,"stone",group="shell")
         exhibit.box(a,b,c,d,h,h+24,"plaster",group="shell")
         for neighbor,rect,opening in [
-                ((i-1,j),(a-t,a,c-t,d+t),False),
+                ((i-1,j),(a-t,a,c-t,d+t),a == -1392 and 1082 <= c and d <= 1178),
                 ((i+1,j),(b,b+t,c-t,d+t),False),
                 ((i,j-1),(a,b,c-t,c),any(y==c and x<=a and b<=X for y,x,X in ends)),
                 ((i,j+1),(a,b,d,d+t),any(y==d and x<=a and b<=X for y,x,X in ends))]:
@@ -76,12 +82,15 @@ def connect(exhibit):
             exhibit.box(x-14,x+14,y-4,y+4,h-4,h-2,"led")
             exhibit.pointlight((x,y,87),(225,232,241),112,.72)
     for x,c,d in [(-2530,-690,795),(-2115,-665,-192),(238,-665,-544),
-                  (1800,-665,-270),(-1650,864,956),(0,864,1335),
+                  (1800,-665,-270),(-1288,864,1178),(0,864,1335),
                   (1828,864,1315),(-1480,-945,-665),(0,-945,-665),
                   (2060,-1785,-678),(1700,-1837,-1704)]:
         for y in range(int(c)+57,int(d),165):
             exhibit.pointlight((x,y,88),(226,236,255),103,.72)
     for x,y,key in [(-2115,-203,"return"),(238,-555,"r01"),(1800,-281,"r05"),
-                    (-1650,944,"r06"),(0,1323,"r07"),(1828,1303,"r08"),
+                    (-1288,990,"r06"),(0,1323,"r07"),(1828,1303,"r08"),
                     (-1480,-944,"r09"),(0,-944,"r10"),(1700,-1714,"r11")]:
         exhibit.box(x-23,x+23,y-2,y,87,108,key,fit=True)
+
+    exhibit.pointlight((-1352,1130,90),(242,238,213),128,.8)
+    exhibit.box(-1380,-1378,1105,1155,89,109,"r01",fit=True)
